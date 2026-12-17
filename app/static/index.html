@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CampusSphere — Smart Campus Operations &amp; Academic Platform</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <aside class="sidebar" id="sidebar" aria-label="Primary navigation">
+    <div class="brand">
+      <div class="brand-crest" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+      </div>
+      <div>
+        <div class="brand-title">CampusSphere</div>
+        <span class="brand-sub">Smart Campus Operations</span>
+      </div>
+    </div>
+
+    <div class="nav-group-label">Workspace</div>
+    <button class="nav-btn active" data-tab="dashboard" type="button">
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+      Executive Dashboard
+    </button>
+    <button class="nav-btn" data-tab="identity" type="button">
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      Identity &amp; RBAC
+    </button>
+    <button class="nav-btn" data-tab="rentals" type="button">
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+      P2P Rentals &amp; Escrow
+    </button>
+    <button class="nav-btn" data-tab="tutoring" type="button">
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      Peer Tutoring
+    </button>
+    <button class="nav-btn" data-tab="exams" type="button">
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+      Examination Engine
+    </button>
+    <button class="nav-btn" data-tab="facilities" type="button">
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg>
+      Facilities &amp; QR
+    </button>
+    <button class="nav-btn" data-tab="transit" type="button">
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="6" width="18" height="11" rx="2"/><path d="M3 11h18"/><circle cx="7.5" cy="17.5" r="1.5"/><circle cx="16.5" cy="17.5" r="1.5"/></svg>
+      Campus Transit GPS
+    </button>
+    <button class="nav-btn" data-tab="governance" type="button">
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 3v18"/><path d="M5 7h14"/><path d="M3 14l2-7 2 7a2 2 0 0 1-4 0z"/><path d="M17 14l2-7 2 7a2 2 0 0 1-4 0z"/></svg>
+      Governance &amp; Audit
+    </button>
+
+    <div class="sidebar-footer">
+      <label for="roleSwitcher">Active Demo Account</label>
+      <select id="roleSwitcher">
+        <option value="admin@university.edu|admin123">Admin — Dr. Habibul Bashar</option>
+        <option value="faculty@university.edu|faculty123">Faculty — Prof. Nazifa Mouly</option>
+        <option value="tutor@university.edu|tutor123">Tutor — Farzana Prity</option>
+        <option value="student@university.edu|student123">Student — Dilsad Ornob</option>
+        <option value="driver@university.edu|driver123">Driver — Kamrul Hasan</option>
+      </select>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle navigation">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <h1 class="page-title" id="pageTitle">Executive Dashboard</h1>
+      </div>
+      <div class="topbar-right">
+        <span class="status-chip navy" id="userBadge">Signing in...</span>
+        <span class="status-chip emerald" id="walletBadge">Tokens: --</span>
+        <span class="status-chip amber" id="trustBadge">Trust: --</span>
+        <a class="btn secondary sm" href="/api/governance/reports/semester-pdf" target="_blank" rel="noopener">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Semester PDF
+        </a>
+        <a class="btn secondary sm" href="/docs" target="_blank" rel="noopener">API Docs</a>
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle light or dark theme" title="Toggle theme">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="content">
+      <!-- 0. DASHBOARD -->
+      <section id="tab-dashboard" class="tab-section active">
+        <div class="grid-4" id="kpiCards"></div>
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header">
+              <h3>Facility Utilization Analytics</h3>
+              <span class="badge info">Live occupancy</span>
+            </div>
+            <div id="utilizationList"></div>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <h3>Targeted Campus Announcements</h3>
+              <span class="badge warn">Broadcast feed</span>
+            </div>
+            <div id="announcementsList"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 1. IDENTITY & RBAC -->
+      <section id="tab-identity" class="tab-section">
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header">
+              <h3>Institutional Registration &amp; Domain Guard</h3>
+            </div>
+            <form id="registerForm">
+              <div class="form-row">
+                <div><label for="regName">Full name</label><input id="regName" name="full_name" placeholder="Ayesha Rahman" required /></div>
+                <div><label for="regEmail">Institutional email</label><input id="regEmail" name="email" type="email" placeholder="ayesha@university.edu" required /></div>
+              </div>
+              <div class="form-row">
+                <div><label for="regPass">Password</label><input id="regPass" name="password" type="password" value="campus123" required /></div>
+                <div><label for="regRole">Role</label>
+                  <select id="regRole" name="role">
+                    <option value="student">Student</option>
+                    <option value="tutor">Tutor</option>
+                    <option value="faculty">Faculty</option>
+                    <option value="driver">Driver</option>
+                  </select>
+                </div>
+              </div>
+              <button class="btn" type="submit">Register account</button>
+            </form>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <h3>RBAC Permission Matrix</h3>
+            </div>
+            <div id="rbacSummary" class="list-meta"></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <h3>Campus Directory, Trust Engine &amp; Moderation</h3>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>User</th><th>Role</th><th>Credential Status</th><th>Trust Score</th><th>Flags</th><th>Actions</th></tr>
+              </thead>
+              <tbody id="usersTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. P2P RENTALS -->
+      <section id="tab-rentals" class="tab-section">
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header">
+              <h3>Peer Resource &amp; Textbook Catalog</h3>
+            </div>
+            <div id="rentalCatalog"></div>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <h3>Active Bookings, 4-Digit PIN &amp; Escrow</h3>
+            </div>
+            <div id="rentalBookings"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. PEER TUTORING -->
+      <section id="tab-tutoring" class="tab-section">
+        <div class="card">
+          <div class="card-header">
+            <h3>Course Code &amp; Subject Matching Directory</h3>
+          </div>
+          <div class="form-row" style="max-width:480px;">
+            <input id="tutorCourseFilter" placeholder="Filter by course code (e.g. CSE221)" aria-label="Filter tutors by course code" />
+            <button class="btn" type="button" onclick="loadTutoring()">Match tutors</button>
+          </div>
+          <div id="tutorsList" style="margin-top:12px;"></div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <h3>Booked Tutoring Sessions</h3>
+          </div>
+          <div id="tutorSessionsList"></div>
+        </div>
+      </section>
+
+      <!-- 4. EXAMINATION ENGINE -->
+      <section id="tab-exams" class="tab-section">
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header">
+              <h3>Published Assessments</h3>
+            </div>
+            <div id="examsList"></div>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <h3>Student Weakness &amp; Mastery Analytics</h3>
+            </div>
+            <div id="weaknessBox" class="list-meta">Complete an assessment to view topic and learning-outcome mastery.</div>
+          </div>
+        </div>
+        <div class="card exam-runner" id="examRunnerCard" style="display:none;">
+          <div class="card-header">
+            <h3 id="examRunnerTitle">Live Timed Exam</h3>
+            <div style="display:flex; gap:8px;">
+              <span class="status-chip navy" id="examTimer">30:00</span>
+              <span class="status-chip red" id="antiCheatBadge">Tab switches: 0</span>
+            </div>
+          </div>
+          <div id="examQuestionsContainer"></div>
+          <div style="margin-top:16px; display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="btn secondary" type="button" onclick="autosaveCurrentExam()">Save progress</button>
+            <button class="btn success" type="button" onclick="submitCurrentExam()">Submit and grade</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <h3>Graded Sessions, Similarity &amp; Integrity</h3>
+          </div>
+          <div id="examSessionsList"></div>
+        </div>
+      </section>
+
+      <!-- 5. FACILITIES & LOGISTICS -->
+      <section id="tab-facilities" class="tab-section">
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header">
+              <h3>Room &amp; Lab Availability Directory</h3>
+            </div>
+            <div id="facilitiesList"></div>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <h3>QR-Code Attendance Verification</h3>
+            </div>
+            <div style="display:flex; gap:8px; margin-bottom:12px;">
+              <input id="qrCourseInput" value="CSE470" placeholder="Course code" aria-label="Course code for QR attendance" />
+              <button class="btn" type="button" onclick="generateAttendanceQR()">Generate QR</button>
+            </div>
+            <div id="qrDisplayBox"></div>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header">
+              <h3>Automated Exam Seat Plan</h3>
+              <button class="btn sm" type="button" onclick="generateDemoSeatPlan()">Generate LAB-402 plan</button>
+            </div>
+            <div id="seatPlanBox" class="list-meta">Click to generate a checkerboard anti-cheat seating grid.</div>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <h3>AV Equipment Lending &amp; Late Fees</h3>
+            </div>
+            <div id="equipmentList"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. CAMPUS TRANSIT -->
+      <section id="tab-transit" class="tab-section">
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header">
+              <h3>Live Fleet GPS Map &amp; Occupancy</h3>
+            </div>
+            <svg id="campusMap" viewBox="0 0 520 260" role="img" aria-label="Campus shuttle route map" style="width:100%; background:#0F172A; border-radius:10px; border:1px solid var(--color-border-subtle);"></svg>
+            <div id="vehiclesList" style="margin-top:14px;"></div>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <h3>Stop-by-Stop ETA &amp; Service Alerts</h3>
+            </div>
+            <div id="transitAlertsBox" style="margin-bottom:14px;"></div>
+            <div id="transitEtasBox"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. GOVERNANCE & AUDIT -->
+      <section id="tab-governance" class="tab-section">
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header">
+              <h3>Double-Entry Token Ledger &amp; Escrow</h3>
+            </div>
+            <div id="ledgerEntriesBox"></div>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <h3>Student Club &amp; Event Proposals</h3>
+            </div>
+            <div id="proposalsBox"></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <h3>Immutable SHA-256 Hash-Chained Audit Log</h3>
+            <span class="status-chip emerald" id="auditChainStatus">Checking...</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>ID</th><th>Role</th><th>Action</th><th>Resource</th><th>SHA-256 Digest</th></tr></thead>
+              <tbody id="auditTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

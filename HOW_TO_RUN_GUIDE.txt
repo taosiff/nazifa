@@ -1,0 +1,178 @@
+======================================================================
+  CAMPUSSPHERE — COMPLETE BEGINNER'S STEP-BY-STEP GUIDE TO RUN
+======================================================================
+
+Welcome! This guide explains EVERYTHING step-by-step in simple words,
+even if you have never run a Python project before.
+
+----------------------------------------------------------------------
+STEP 1: INSTALL PYTHON (Skip if you already have Python)
+----------------------------------------------------------------------
+1. Go to: https://www.python.org/downloads/
+2. Click the yellow "Download Python" button.
+3. Run the installer.
+4. VERY IMPORTANT (Windows):
+   At the bottom of the first installer screen, CHECK the box that says:
+   [x] Add python.exe to PATH
+5. Click "Install Now" and wait until it finishes.
+
+To check if Python is installed:
+- Open PowerShell (press Windows key, type "PowerShell", press Enter).
+- Type:
+      python --version
+- You should see something like: Python 3.12.x
+
+----------------------------------------------------------------------
+STEP 2: UNZIP THE PROJECT FOLDER
+----------------------------------------------------------------------
+1. Right-click "CampusSphere_Share.zip".
+2. Click "Extract All..." and extract it to an easy folder, for example:
+      C:\Users\YourName\Desktop\CampusSphere
+3. Open that extracted folder so you can see files like:
+      app, tests, requirements.txt, run.py, start_windows.bat
+
+======================================================================
+OPTION A: THE SUPER EASY 1-CLICK WAY (WINDOWS)
+======================================================================
+1. Inside the extracted folder, double-click:
+      start_windows.bat
+2. Wait 30–60 seconds the first time (it automatically creates venv,
+   installs all packages, starts the server, and opens your browser).
+3. Your browser will open:
+      http://127.0.0.1:8000
+4. Keep the black terminal window open while using the website.
+   To stop the server, close that window or press CTRL + C.
+
+======================================================================
+OPTION B: STEP-BY-STEP MANUAL WAY (HOW TO CREATE & USE VENV)
+======================================================================
+If you want to learn how to create a virtual environment (venv) and
+run everything yourself in VS Code or PowerShell, follow these exact
+steps:
+
+--- 1. Open Terminal inside the project folder ---
+Windows (Easy trick):
+  - Open the extracted CampusSphere folder in File Explorer.
+  - Click the address bar at the top, type:   powershell
+  - Press Enter! (A blue terminal opens directly inside this folder.)
+
+OR in VS Code:
+  - Open VS Code -> File -> Open Folder -> select the CampusSphere folder.
+  - Press:  Ctrl + `   (the key above Tab) to open the Terminal.
+
+--- 2. Create the Virtual Environment (venv) ---
+A "venv" (virtual environment) is an isolated folder that holds all
+Python packages for ONLY this project so nothing breaks on your PC.
+
+On Windows, type and press Enter:
+    python -m venv venv
+
+On Mac / Linux, type and press Enter:
+    python3 -m venv venv
+
+(Wait ~5 seconds. You will now see a new folder named "venv".)
+
+--- 3. Activate the Virtual Environment (venv) ---
+On Windows PowerShell, type and press Enter:
+    .\venv\Scripts\Activate.ps1
+
+  * COMMON WINDOWS ERROR FIX:
+    If PowerShell shows a red error saying "running scripts is disabled",
+    run this ONE command once to allow local scripts:
+        Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned
+    Type Y and press Enter, then run:
+        .\venv\Scripts\Activate.ps1
+
+  (Alternative on Windows Command Prompt / cmd):
+        venv\Scripts\activate.bat
+
+On Mac / Linux, type and press Enter:
+    source venv/bin/activate
+
+  * HOW TO KNOW IT WORKED:
+    You will see  (venv)  at the start of your terminal line, like:
+        (venv) PS C:\Users\YourName\Desktop\CampusSphere>
+
+--- 4. Install All Required Packages ---
+With (venv) active, type and press Enter:
+    pip install -r requirements.txt
+
+(Wait ~30–60 seconds while FastAPI, SQLAlchemy, ReportLab, QRCode, etc.
+are downloaded and installed inside your venv.)
+
+--- 5. Start the CampusSphere Server ---
+With (venv) active, type and press Enter:
+    python run.py
+
+You will see:
+    INFO: Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+
+--- 6. Open CampusSphere in Your Web Browser ---
+Open Chrome, Edge, or any browser and go to:
+  - Main Web Dashboard :  http://127.0.0.1:8000
+  - API Swagger Docs   :  http://127.0.0.1:8000/docs
+  - Semester PDF Report:  http://127.0.0.1:8000/api/governance/reports/semester-pdf
+
+======================================================================
+DEMO ACCOUNTS (ALREADY PRE-LOADED FOR TESTING)
+======================================================================
+The dashboard automatically signs in as Admin. You can switch roles
+anytime using the dropdown at the bottom-left of the sidebar!
+
+  Role     | Email                   | Password
+  ---------+-------------------------+-----------
+  Admin    | admin@university.edu    | admin123
+  Faculty  | faculty@university.edu  | faculty123
+  Tutor    | tutor@university.edu    | tutor123
+  Student  | student@university.edu  | student123
+  Driver   | driver@university.edu   | driver123
+
+======================================================================
+NEXT TIME YOU WANT TO RUN IT (AFTER FIRST SETUP)
+======================================================================
+You do NOT need to create venv or pip install again! Just:
+  1. Open PowerShell in the project folder.
+  2. Activate venv:   .\venv\Scripts\Activate.ps1
+  3. Run server:      python run.py
+  4. Open browser:    http://127.0.0.1:8000
+
+(Or just double-click start_windows.bat again!)
+
+======================================================================
+HOW TO RUN THE AUTOMATED TESTS (OPTIONAL)
+======================================================================
+With (venv) active, type and press Enter:
+    pytest -v
+
+You should see all 8 test suites pass (covering all 56 features).
+
+======================================================================
+HOW TO STOP THE SERVER
+======================================================================
+Click inside the terminal window and press:
+    Ctrl + C
+
+======================================================================
+TROUBLESHOOTING (COMMON BEGINNER ISSUES)
+======================================================================
+1. "'python' is not recognized":
+   -> Re-run the Python installer and make sure "Add python.exe to PATH"
+      is checked, then close and reopen PowerShell.
+
+2. "Port 8000 is already in use":
+   -> Another server is already running. Close old terminal windows, or
+      run on another port:
+          uvicorn app.main:app --host 127.0.0.1 --port 8001
+      Then open http://127.0.0.1:8001
+
+3. "Running scripts is disabled on this system" (Windows PowerShell):
+   -> Run:
+          Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned
+      Then activate venv again:
+          .\venv\Scripts\Activate.ps1
+
+4. Want a completely fresh database?
+   -> Stop the server, delete the file  data\campussphere.db , and
+      start the server again. It will automatically recreate and
+      re-seed all sample data!
+======================================================================

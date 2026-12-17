@@ -1,0 +1,12 @@
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.db
+*.sqlite3
+data/
+CampusSphere_Share.zip
+.pytest_cache/
+uploads/
+.env
+*.log
